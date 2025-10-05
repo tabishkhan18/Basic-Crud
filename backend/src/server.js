@@ -1,20 +1,25 @@
 import dotenv from 'dotenv'
-import express from 'express'
-import connectDB from './db/conn.js'
 dotenv.config({ path: '.env' })
+import connectDB from './db/conn.js'
+import app from './app.js'
+import express from 'express'
+import cors from 'cors'
+
+const port = process.env.PORT || 8000
 
 connectDB()
-
-
-
-const app = express()
-const port = 3000
-
-
-app.get('/', (req, res)=>{
-    res.send("Hey")
+.then(()=>{
+    app.listen(port, ()=>{
+        console.log(`App running on port ${port}`)
+    })
+})
+.catch((error)=>{
+    console.log(`MongoDB Connection Failed !!!`, error)
 })
 
-app.listen(port, ()=>{
-    console.log(`App is running on port ${port}`)
+app.use(express.json())
+app.use(cors({origin: process.env.CORS_ORIGIN }))
+
+app.get('/', (req, res)=>{
+    res.send("bLoggerz is live now!!!")
 })
